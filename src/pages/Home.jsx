@@ -5,240 +5,169 @@ const Home = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-surface font-body-lg text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen">
-      {/* TopAppBar */}
-      <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="flex items-center justify-between h-16 px-6 lg:px-12 max-w-screen-2xl mx-auto font-inter antialiased text-slate-900 dark:text-slate-50">
-          <div className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
-              <span className="material-symbols-outlined text-lg">bolt</span>
-            </div>
+    <div className="bg-[#0c1324] text-[#dce1fb] font-body-lg min-h-screen selection:bg-[#00F0FF] selection:text-[#00363a]">
+      
+      {/* TopNavBar */}
+      <header className="fixed top-0 w-full z-50 bg-[#0c1324]/80 backdrop-blur-xl border-b border-slate-800 shadow-[0_4_20px_rgba(0,240,255,0.1)]">
+        <div className="flex justify-between items-center px-8 py-4 max-w-[1440px] mx-auto w-full font-code antialiased tracking-tight">
+          <div className="text-2xl font-bold text-[#00F0FF] tracking-tighter flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
+            <span className="material-symbols-outlined text-[#00F0FF]">bolt</span>
             LiraQuality
           </div>
-          <div className="hidden md:flex items-center space-x-8">
-            <a className="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 transition-all duration-200" href="#">Funcionalidades</a>
-            <button onClick={() => navigate('/metodologia')} className="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-all duration-200">Metodologia</button>
-            <a className="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-all duration-200" href="#">Soluções</a>
-            <a className="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-all duration-200" href="#">Planos</a>
-          </div>
-          <div className="flex items-center space-x-4">
-            <button onClick={() => navigate('/login')} className="text-slate-600 dark:text-slate-400 font-medium px-4 py-2 active:scale-95 transition-transform hover:text-blue-600">Entrar</button>
-            <button onClick={() => navigate('/dashboard')} className="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-semibold active:scale-95 transition-transform shadow-md hover:bg-blue-700">Iniciar Análise</button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <header className="relative pt-32 pb-20 overflow-hidden bg-surface-bright">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="z-10">
-            <span className="inline-block px-4 py-1.5 mb-6 text-label-sm font-label-sm text-primary bg-primary-container/20 rounded-full">A Evolução do QA: Da Teoria à Prática</span>
-            <h1 className="font-h1 text-[48px] md:text-[64px] leading-tight mb-6 text-on-surface tracking-tight">
-              Engenharia de Qualidade para o <span className="text-primary italic">Mundo Real</span>
-            </h1>
-            <p className="text-body-lg text-on-surface-variant mb-10 max-w-xl">
-              Aprenda a metodologia que transforma testadores em verdadeiros Engenheiros de Qualidade e aplique seus conhecimentos na prática com o LiraQuality Agent, nossa IA que converte requisitos e protótipos em testes reais.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <button onClick={() => navigate('/dashboard')} className="bg-primary text-on-primary px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:bg-primary-container transition-all active:scale-95">Acessar Plataforma IA</button>
-              <button onClick={() => navigate('/metodologia')} className="border border-outline px-8 py-4 rounded-xl font-semibold text-lg text-on-surface hover:bg-surface-container-low transition-all">Aprender a Metodologia</button>
-            </div>
-          </div>
-          <div className="relative group">
-            <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-tertiary/20 blur-3xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
-            <div className="relative bg-white p-4 rounded-2xl shadow-2xl border border-outline-variant">
-              <img className="rounded-lg" alt="LiraQuality Dashboard Preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-zMLe4XzTXiT6KHQqHwNajjUwg0zpMT_AWGSIlZTb81sBIuIWZdVKhnxoFjhGvTMsX3aD3-jkRn2CmQmfoBK86SpcnWSmKHnPqMX1HskNUfq2XoE6MeN7PbH9QRKIYQYO9pASxX5rCVsoYBYLkW1k_3hCo1dOdOcqpDhcLXhOxiv4OAuqmgJ7AVDmhpLqRFLPaE-dcIeqdcelv2MdGTGriJQtZmur9mH3-G1yvvtmEwmWhBeZIMNkuG4IGSVnYlgaePueNmripH1O"/>
-            </div>
+          <nav className="hidden md:flex items-center gap-6">
+            <a className="text-[#00F0FF] border-b-2 border-[#00F0FF] pb-1 hover:text-[#00F0FF] hover:bg-slate-900/40 transition-all duration-200" href="#">A Tríade</a>
+            <button onClick={() => navigate('/metodologia')} className="text-slate-400 font-medium px-4 hover:text-[#00F0FF] hover:bg-slate-900/40 transition-all duration-200">Academia</button>
+            <button onClick={() => navigate('/dashboard')} className="text-slate-400 font-medium px-4 hover:text-[#00F0FF] hover:bg-slate-900/40 transition-all duration-200">Laboratório</button>
+            <a className="text-slate-400 font-medium px-4 hover:text-[#00F0FF] hover:bg-slate-900/40 transition-all duration-200" href="#">Sobre Nós</a>
+          </nav>
+          <div className="flex items-center gap-4">
+            <button onClick={() => navigate('/login')} className="material-symbols-outlined text-slate-400 hover:text-[#00F0FF] cursor-pointer">account_circle</button>
+            <button onClick={() => navigate('/dashboard')} className="bg-[#00F0FF] text-[#00363a] font-bold px-6 py-2 rounded-lg active:scale-95 transition-transform hover:brightness-110 shadow-[0_0_10px_rgba(0,240,255,0.3)]">Começar Agora</button>
           </div>
         </div>
       </header>
 
-      {/* The Problem Section */}
-      <section className="py-24 bg-surface">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="font-h2 text-h1 text-on-surface mb-4">O custo da qualidade manual</h2>
-            <p className="text-on-surface-variant max-w-2xl mx-auto">A demora na criação de testes e a falta de cobertura custam caro para o seu negócio.</p>
+      <main className="pt-24">
+        {/* Hero Section */}
+        <section className="relative min-h-[819px] flex items-center overflow-hidden px-8">
+          <div className="max-w-[1440px] mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div className="relative z-10">
+              <h1 className="font-code text-5xl md:text-[48px] font-bold text-[#dbfcff] mb-6 leading-tight [text-shadow:_0_0_10px_rgba(0,240,255,0.3)]">
+                LiraQuality – A Nova Era da Engenharia de Qualidade
+              </h1>
+              <p className="font-body-lg text-lg text-[#b9cacb] mb-10 max-w-xl leading-relaxed">
+                Transforme o profissional de qualidade de um testador reativo a um Engenheiro de Qualidade estratégico com precisão técnica e maestria analítica.
+              </p>
+              <div className="flex gap-4">
+                <button onClick={() => navigate('/dashboard')} className="bg-[#00F0FF] text-[#002022] font-bold px-8 py-4 rounded-xl shadow-[0_4_20px_rgba(0,240,255,0.3)] hover:brightness-110 active:scale-95 transition-all">
+                  Começar Agora
+                </button>
+                <button onClick={() => navigate('/metodologia')} className="border border-[#849495] text-[#dce1fb] px-8 py-4 rounded-xl hover:bg-[#2e3447] transition-colors">
+                  Aprender Metodologia
+                </button>
+              </div>
+            </div>
+            <div className="relative hidden md:block">
+              <div className="absolute -top-20 -right-20 w-80 h-80 bg-[#00F0FF]/20 rounded-full blur-[100px]"></div>
+              <img alt="Hero Image" className="rounded-2xl border border-slate-800 shadow-2xl relative z-10 object-cover h-[500px] w-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDatcx_hzYaseaoW-V6etMWxRxvne9QyYM4mOXk2FCpvzWlFPsuDtjQzaD2NvNJpcaskXyhh-CV_4Fotal1rstKeGV2NNA2gCp6H5xCbuVCWtnfQRE1P8khLuY1ro61p889ZyJ0EPw45toZg3uIhRPeLUSu-1jNLlMJZtzNuNp2_0yLRccqMgEL0ICsQLRTiBEHewZjyz6PeNN4U5F-ewVqhSoCfYCD-4N_S-o_fUXo7lPkm5I4vUzS9EhdFOpmDodqD7SUUWzBCOj9" />
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-sm">
-              <span className="material-symbols-outlined text-error mb-6 text-4xl" data-icon="timer_off">timer_off</span>
-              <h3 className="font-h3 text-h2 mb-4">Retrabalho Constante</h3>
-              <p className="text-on-surface-variant font-body-md">Horas perdidas reescrevendo cenários de teste que não acompanham a evolução rápida dos requisitos no Jira.</p>
-            </div>
-            <div className="p-8 bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-sm">
-              <span className="material-symbols-outlined text-error mb-6 text-4xl" data-icon="warning">warning</span>
-              <h3 className="font-h3 text-h2 mb-4">Pontos Cegos</h3>
-              <p className="text-on-surface-variant font-body-md">Cenários incompletos que resultam em bugs críticos em produção e alto risco para o roadmap do produto.</p>
-            </div>
-            <div className="p-8 bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-sm">
-              <span className="material-symbols-outlined text-error mb-6 text-4xl" data-icon="groups_2">groups_2</span>
-              <h3 className="font-h3 text-h2 mb-4">Desalinhamento</h3>
-              <p className="text-on-surface-variant font-body-md">Gap de comunicação entre Negócios, Design e Engenharia sobre o comportamento real da aplicação.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* The Solution */}
-      <section className="py-24 bg-surface-container-low overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white">
-                <img className="w-full" alt="LiraQuality AI Agent" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIGNK6yg881ipy_qao82HvQux6gf33-Tyd9ObqosFg-N3I4oD6JrINfvunKkmLb1gCSzy-5q4PVxBdAiDHOklqOzMarZBJTqevZ64H4AcD5CsLqvjylVTJ7jmd_17w-JfEzgNDz5iG08YNSyiJ4rrLMFvVc-Xdw8F2A2NAklsJCHVWgGyNzg4nsXK_39a2F19wilvc3DXS2NpkS5PsleYsD4W9QDrpCTBQ7upDou1W1fH_FOVCqZiJzGlUw4E5vt0AJjRXkH9MWtNK"/>
-                <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-4 rounded-xl border border-primary/20">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                      <span className="material-symbols-outlined text-white" data-icon="psychology">psychology</span>
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-primary">LiraQuality Agent</p>
-                      <p className="text-sm text-on-surface">Analisando Protótipo Figma + História US-104...</p>
-                    </div>
+        {/* A Tríade da Qualidade */}
+        <section className="py-20 px-8 bg-[#070d1f]">
+          <div className="max-w-[1440px] mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="font-code text-3xl font-semibold text-[#dbfcff] mb-4">A Tríade da Qualidade</h2>
+              <div className="h-1 w-24 bg-[#00F0FF] mx-auto rounded-full"></div>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {/* Card 1 */}
+              <div className="bg-[#1e293b]/40 backdrop-blur-md border border-[#00F0FF]/10 p-10 rounded-2xl flex flex-col items-center text-center group hover:border-[#00F0FF] transition-colors">
+                <span className="material-symbols-outlined text-[#00F0FF] text-5xl mb-6" style={{ fontVariationSettings: "'FILL' 1" }}>visibility</span>
+                <h3 className="font-code text-2xl font-semibold text-[#dce1fb] mb-3">Observar (A Visão)</h3>
+                <p className="font-body-md text-[#b9cacb]">Aprendizado estratégico, arquitetura e visão de negócios desenvolvida para decisões técnicas de alto nível.</p>
+              </div>
+              {/* Card 2 */}
+              <div className="bg-[#1e293b]/40 backdrop-blur-md border border-[#00F0FF]/10 p-10 rounded-2xl flex flex-col items-center text-center group hover:border-[#00F0FF] transition-colors">
+                <span className="material-symbols-outlined text-[#00F0FF] text-5xl mb-6" style={{ fontVariationSettings: "'FILL' 1" }}>menu_book</span>
+                <h3 className="font-code text-2xl font-semibold text-[#dce1fb] mb-3">Ler (A Teoria)</h3>
+                <p className="font-body-md text-[#b9cacb]">E-books completos, documentação detalhada e princípios fundamentais para uma automação sólida.</p>
+              </div>
+              {/* Card 3 */}
+              <div className="bg-[#1e293b]/40 backdrop-blur-md border border-[#00F0FF]/10 p-10 rounded-2xl flex flex-col items-center text-center group hover:border-[#00F0FF] transition-colors">
+                <span className="material-symbols-outlined text-[#00F0FF] text-5xl mb-6" style={{ fontVariationSettings: "'FILL' 1" }}>build</span>
+                <h3 className="font-code text-2xl font-semibold text-[#dce1fb] mb-3">Corrigir (A Prática)</h3>
+                <p className="font-body-md text-[#b9cacb]">Simulações reais, debug profundo e análise complexa de logs para domínio na resolução de problemas.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Funcionalidades da Plataforma */}
+        <section className="py-20 px-8 bg-[#0c1324]">
+          <div className="max-w-[1440px] mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+              <div className="order-2 lg:order-1">
+                <img alt="Platform Features" className="rounded-2xl border border-[#3b494b] shadow-lg grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcjxrJ7dU9Rw1_l_vWuugOYT7KQyXy_c7IM6PVI7ZLpqjpN8IlwUxYc3o6PD4ZyPftHaPTZz2sU4kOmCtHx9hpRjI4UOfHu6rfsLlHTIltA7quhFlwyV5j9xw-3GKkV5lE20cXWRmpbWureid0xXOWKk4oL6i79AUgGgCVFh3B4iFAIMCKPOcOo4wYA1JLWPpoDohiKd2JCXF5DlvCX7LQKZkRF88eUxp_hFA7-GFlX1HX1ukBITDeBXXrT6VbZBReoHrqMVu1C52a" />
+              </div>
+              <div className="order-1 lg:order-2 space-y-8">
+                <div className="inline-block px-4 py-1 rounded-full bg-[#00F0FF]/10 border border-[#00F0FF]/30 text-[#00F0FF] text-xs font-semibold tracking-widest">ECOSSISTEMA</div>
+                <h2 className="font-code text-3xl font-semibold text-[#dbfcff]">Funcionalidades da Plataforma</h2>
+                <div className="space-y-4">
+                  <div className="p-6 rounded-xl bg-[#191f31] border-l-4 border-[#00F0FF]">
+                    <h4 className="font-code text-xl font-semibold text-[#dbfcff] mb-2">Academia LiraQuality</h4>
+                    <p className="text-sm text-[#b9cacb]">Treinamento contínuo focado em Shift-Left, princípios de segurança e qualidade interfuncional para QAs, POs e Tech Leads.</p>
+                  </div>
+                  <div className="p-6 rounded-xl bg-[#191f31] border-l-4 border-[#00F0FF]/40">
+                    <h4 className="font-code text-xl font-semibold text-[#dbfcff] mb-2">Laboratório de Testes Automatizados</h4>
+                    <p className="text-sm text-[#b9cacb]">Geração dinâmica de cenários usando Gherkin/BDD e integração contínua para entregas rápidas e seguras.</p>
                   </div>
                 </div>
               </div>
             </div>
-            <div className="order-1 lg:order-2">
-              <h2 className="font-h1 text-h1 text-on-surface mb-6">O Agente LiraQuality: Visão + Inteligência</h2>
-              <p className="text-body-lg text-on-surface-variant mb-8 leading-relaxed">
-                Nossa IA proprietária não apenas lê texto, ela entende interfaces. Ao cruzar as histórias do Jira com as telas do seu protótipo, o LiraQuality mapeia componentes e regras de negócio com precisão humana e velocidade computacional.
-              </p>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <span className="material-symbols-outlined text-primary" data-icon="check_circle" style={{fontVariationSettings: "'FILL' 1"}}>check_circle</span>
-                  <span className="font-semibold">Mapeamento visual de componentes UI</span>
+          </div>
+        </section>
+
+        {/* Por que escolher a LiraQuality? */}
+        <section className="py-20 px-8 bg-[#0c1324]">
+          <div className="max-w-[1440px] mx-auto bg-[#1e293b]/40 backdrop-blur-md rounded-3xl p-16 border border-[#3b494b] relative overflow-hidden">
+            <div className="absolute top-0 right-0 p-8 opacity-10">
+              <span className="material-symbols-outlined text-[200px] text-white" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+            </div>
+            <div className="relative z-10 max-w-3xl">
+              <h2 className="font-code text-3xl font-semibold text-[#dbfcff] mb-12">Por que escolher a LiraQuality?</h2>
+              <ul className="space-y-8">
+                <li className="flex items-start gap-4">
+                  <span className="material-symbols-outlined text-[#00F0FF] text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+                  <div>
+                    <strong className="font-code text-xl font-semibold text-[#dce1fb] block mb-1">Validação de Regras de Negócio</strong>
+                    <p className="font-body-md text-[#b9cacb]">Não apenas códigos que passam, mas negócios que prosperam através de validações funcionais profundas.</p>
+                  </div>
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="material-symbols-outlined text-primary" data-icon="check_circle" style={{fontVariationSettings: "'FILL' 1"}}>check_circle</span>
-                  <span className="font-semibold">Extração automática de Regras de Negócio</span>
+                <li className="flex items-start gap-4">
+                  <span className="material-symbols-outlined text-[#00F0FF] text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>bug_report</span>
+                  <div>
+                    <strong className="font-code text-xl font-semibold text-[#dce1fb] block mb-1">Relatórios de Bugs Visuais</strong>
+                    <p className="font-body-md text-[#b9cacb]">Relatórios visuais inteligentes que eliminam a ambiguidade e aceleram a correção de defeitos.</p>
+                  </div>
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="material-symbols-outlined text-primary" data-icon="check_circle" style={{fontVariationSettings: "'FILL' 1"}}>check_circle</span>
-                  <span className="font-semibold">Sincronização bidirecional com ferramentas ALM</span>
+                <li className="flex items-start gap-4">
+                  <span className="material-symbols-outlined text-[#00F0FF] text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>trending_up</span>
+                  <div>
+                    <strong className="font-code text-xl font-semibold text-[#dce1fb] block mb-1">Além do 'Happy Path'</strong>
+                    <p className="font-body-md text-[#b9cacb]">Engenharia preparada para exceções, explorando cenários críticos que garantem a resiliência do software sob estresse.</p>
+                  </div>
                 </li>
               </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* How it Works */}
-      <section className="py-24 bg-surface">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="font-h2 text-h1 text-on-surface mb-16">Fluxo de Trabalho em 3 Passos</h2>
-          <div className="relative">
-            {/* Connector Line */}
-            <div className="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant -translate-y-1/2 z-0"></div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 relative z-10">
-              {/* Step 1 */}
-              <div className="group">
-                <div className="w-20 h-20 bg-primary text-on-primary rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-lg group-hover:scale-110 transition-transform">
-                  <span className="material-symbols-outlined text-4xl" data-icon="input">input</span>
-                </div>
-                <h3 className="font-h3 text-h2 mb-4">1. Input Integrado</h3>
-                <p className="text-on-surface-variant font-body-md">Conecte sua conta Jira e suba o link ou arquivo do seu protótipo de baixa ou alta fidelidade.</p>
-              </div>
-              {/* Step 2 */}
-              <div className="group">
-                <div className="w-20 h-20 bg-primary text-on-primary rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-lg group-hover:scale-110 transition-transform">
-                  <span className="material-symbols-outlined text-4xl" data-icon="analytics">analytics</span>
-                </div>
-                <h3 className="font-h3 text-h2 mb-4">2. Análise Inteligente</h3>
-                <p className="text-on-surface-variant font-body-md">Nossa IA correlaciona a história do usuário com os elementos da tela, identificando fluxos e exceções.</p>
-              </div>
-              {/* Step 3 */}
-              <div className="group">
-                <div className="w-20 h-20 bg-primary text-on-primary rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-lg group-hover:scale-110 transition-transform">
-                  <span className="material-symbols-outlined text-4xl" data-icon="terminal">terminal</span>
-                </div>
-                <h3 className="font-h3 text-h2 mb-4">3. Output Estruturado</h3>
-                <p className="text-on-surface-variant font-body-md">Receba cenários em Gherkin prontos, mapeados por regras de negócio e prontos para automação.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits Bento Grid */}
-      <section className="py-24 bg-surface-container-high">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-h2 text-h1 text-on-surface mb-12 text-center">Resultados de Engenharia Real</h2>
-          <div className="grid grid-cols-1 md:grid-cols-12 grid-rows-2 gap-6 h-auto md:h-[600px]">
-            <div className="md:col-span-8 bg-white p-8 rounded-2xl border border-outline-variant flex flex-col justify-between overflow-hidden relative">
-              <div>
-                <span className="text-primary font-bold text-sm uppercase tracking-widest mb-4 block">Shift-Left Testing</span>
-                <h3 className="text-3xl font-bold mb-4">Qualidade antes do Código</h3>
-                <p className="text-on-surface-variant max-w-md">Antecipe a descoberta de erros lógicos e de design antes mesmo de começar o desenvolvimento. Reduza o custo de correção em até 10x.</p>
-              </div>
-              <div className="mt-8 bg-surface-container rounded-lg p-4 font-code text-sm text-secondary">
-                <div className="flex gap-2 mb-2"><span className="text-error">Feature:</span> Autenticação Segura</div>
-                <div className="flex gap-2"><span className="text-primary">Scenario:</span> Login com múltiplos fatores</div>
-                <div className="pl-4 opacity-70">Given que o usuário está na tela de login...</div>
-              </div>
-            </div>
-            <div className="md:col-span-4 bg-primary p-8 rounded-2xl flex flex-col justify-center text-on-primary">
-              <div className="text-5xl font-extrabold mb-2">90%</div>
-              <div className="text-xl font-semibold opacity-90">Redução no Tempo de Escrita</div>
-              <p className="mt-4 opacity-70">Automatize a criação de documentos de teste e foque no que realmente importa: a estratégia.</p>
-            </div>
-            <div className="md:col-span-4 bg-white p-8 rounded-2xl border border-outline-variant flex flex-col items-start">
-              <div className="w-12 h-12 bg-tertiary-fixed rounded-lg flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-on-tertiary-fixed" data-icon="hub">hub</span>
-              </div>
-              <h3 className="text-xl font-bold mb-2">Alinhamento de Time</h3>
-              <p className="text-on-surface-variant text-sm">Uma única fonte de verdade para Product Owners, Designers e QA.</p>
-            </div>
-            <div className="md:col-span-8 bg-white p-8 rounded-2xl border-l-4 border-l-[#00D37F] border-y border-r border-outline-variant flex items-center gap-8">
-              <div className="flex-1">
-                <h3 className="text-xl font-bold mb-2 italic">Insights Gerados por Agente</h3>
-                <p className="text-on-surface-variant text-sm">"Detectamos que a regra de negócio para 'Esqueci Senha' na história US-45 não possui um cenário de erro correspondente no protótipo atual."</p>
-              </div>
-              <div className="hidden sm:block">
-                <span className="material-symbols-outlined text-[#00D37F] text-5xl" data-icon="verified_user">verified_user</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="py-24 bg-surface text-center px-6">
-        <div className="max-w-3xl mx-auto p-12 bg-primary rounded-[32px] shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
-          <div className="relative z-10">
-            <h2 className="text-h1 font-h1 text-white mb-6">Pronto para elevar sua barra de qualidade?</h2>
-            <p className="text-on-primary-container text-lg mb-10 opacity-90">Junte-se a times de engenharia de elite que já utilizam LiraQuality para acelerar seus ciclos de entrega.</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button onClick={() => navigate('/login')} className="bg-white text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-on-primary-container transition-colors shadow-lg">Começar Agora Grátis</button>
-              <button className="bg-primary-container text-white border border-white/20 px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-colors">Agendar Demo</button>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       {/* Footer */}
-      <footer className="w-full py-12 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 items-center gap-8 font-inter text-sm text-slate-500 dark:text-slate-400">
-          <div className="flex flex-col gap-4">
-            <div className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <div className="w-6 h-6 bg-primary rounded flex items-center justify-center text-white">
-                <span className="material-symbols-outlined text-sm">bolt</span>
-              </div>
+      <footer className="bg-slate-950 border-t border-slate-900 w-full py-12 mt-12">
+        <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6 font-code text-sm">
+          <div className="flex flex-col gap-2">
+            <span className="text-lg font-semibold text-slate-200 flex items-center gap-2">
+              <span className="material-symbols-outlined text-[#00F0FF] text-sm">bolt</span>
               LiraQuality
-            </div>
-            <p className="max-w-xs">© 2024 LiraQuality AI. Projetado para máxima confiabilidade.</p>
+            </span>
+            <p className="text-slate-500">© 2024 LiraQuality. Engenharia de Precisão para a Era Digital.</p>
           </div>
-          <div className="flex flex-wrap md:justify-end gap-6">
-            <a className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Documentação</a>
-            <a className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Política de Privacidade</a>
-            <a className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Termos de Serviço</a>
-            <a className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Segurança</a>
-            <a className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Status</a>
+          <div className="flex gap-8">
+            <a className="text-slate-500 hover:text-[#00F0FF] transition-colors cursor-pointer" href="#">Política de Privacidade</a>
+            <a className="text-slate-500 hover:text-[#00F0FF] transition-colors cursor-pointer" href="#">Termos de Serviço</a>
+            <a className="text-slate-500 hover:text-[#00F0FF] transition-colors cursor-pointer" href="#">Documentação</a>
+            <a className="text-slate-500 hover:text-[#00F0FF] transition-colors cursor-pointer" href="#">Suporte</a>
+          </div>
+          <div className="flex gap-4">
+            <span className="material-symbols-outlined text-slate-500 hover:text-[#00F0FF] cursor-pointer">language</span>
+            <span className="material-symbols-outlined text-slate-500 hover:text-[#00F0FF] cursor-pointer">terminal</span>
           </div>
         </div>
       </footer>
+
     </div>
   );
 };
