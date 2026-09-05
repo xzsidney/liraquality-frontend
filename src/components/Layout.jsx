@@ -1,93 +1,157 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const Layout = ({ children, title = '' }) => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   return (
-    <div className="flex min-h-screen font-body-md text-on-surface bg-slate-50">
-      {/* SideNavBar */}
-      <aside className="fixed left-0 top-0 h-full flex flex-col z-40 bg-slate-50 border-r border-slate-200 w-64">
-        <div className="p-6">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
-              <span className="material-symbols-outlined text-lg">bolt</span>
+    <div className="flex min-h-screen font-body-md text-slate-200 bg-[#0c1324]">
+      {/* Cyber SideNavBar */}
+      <aside className="fixed left-0 top-0 h-full flex flex-col z-40 bg-[#070d1f] border-r border-slate-800/80 w-64 shadow-2xl">
+        <div className="p-6 border-b border-slate-800/60">
+          <div 
+            onClick={() => navigate('/')}
+            className="flex items-center gap-3 cursor-pointer group"
+          >
+            <div className="w-9 h-9 rounded-lg bg-[#00F0FF]/10 border border-[#00F0FF]/40 flex items-center justify-center text-[#00F0FF] shadow-[0_0_12px_rgba(0,240,255,0.25)] group-hover:scale-105 transition-transform">
+              <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>shield</span>
             </div>
             <div>
-              <h1 className="text-lg font-black text-blue-600 leading-none">LiraQuality</h1>
-              <p className="text-[10px] text-slate-500 font-code mt-1">v1.0.4-stable</p>
+              <div className="text-lg font-bold font-code text-white tracking-tight flex items-center gap-1.5">
+                Lira<span className="text-[#00F0FF]">Quality</span>
+              </div>
+              <p className="text-[10px] text-slate-400 font-code uppercase tracking-wider">AI Security & QA</p>
             </div>
           </div>
         </div>
-        <nav className="flex-1 px-2 space-y-1">
+
+        {/* Navigation Items */}
+        <nav className="flex-1 px-3 py-6 space-y-1.5 overflow-y-auto custom-scrollbar">
+          <div className="px-3 pb-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest font-code">
+            Plataforma de Auditoria
+          </div>
+
           <Link 
             to="/dashboard" 
-            className={`flex items-center gap-3 px-4 py-3 transition-all duration-200 ease-in-out ${
-              location.pathname === '/dashboard' || location.pathname === '/dashboard/resultados'
-                ? 'bg-white text-blue-600 border-r-4 border-blue-600 shadow-sm' 
-                : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+            className={`flex items-center gap-3 px-3.5 py-3 rounded-lg font-code text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
+              location.pathname === '/dashboard'
+                ? 'bg-[#1e293b] text-[#00F0FF] border border-[#00F0FF]/30 shadow-[0_0_12px_rgba(0,240,255,0.15)]' 
+                : 'text-slate-400 hover:bg-[#131b31] hover:text-slate-200'
             }`}
           >
-            <span className="material-symbols-outlined" data-icon="terminal">terminal</span>
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider">Área de Trabalho</span>
+            <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: location.pathname === '/dashboard' ? "'FILL' 1" : "'FILL' 0" }}>terminal</span>
+            <span>Laboratório Adversarial</span>
           </Link>
-          <a className="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-all duration-200 ease-in-out" href="#">
-            <span className="material-symbols-outlined" data-icon="account_tree">account_tree</span>
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider">Suítes de Teste</span>
-          </a>
-          <a className="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-all duration-200 ease-in-out" href="#">
-            <span className="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider">Config. do Agente</span>
-          </a>
-          <a className="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-all duration-200 ease-in-out" href="#">
-            <span className="material-symbols-outlined" data-icon="analytics">analytics</span>
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider">Métricas</span>
-          </a>
+
+          <Link 
+            to="/dashboard/resultados" 
+            className={`flex items-center gap-3 px-3.5 py-3 rounded-lg font-code text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
+              location.pathname === '/dashboard/resultados'
+                ? 'bg-[#1e293b] text-[#00F0FF] border border-[#00F0FF]/30 shadow-[0_0_12px_rgba(0,240,255,0.15)]' 
+                : 'text-slate-400 hover:bg-[#131b31] hover:text-slate-200'
+            }`}
+          >
+            <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: location.pathname === '/dashboard/resultados' ? "'FILL' 1" : "'FILL' 0" }}>verified_user</span>
+            <span>Laudo Técnico Executivo</span>
+          </Link>
+
+          <Link 
+            to="/metodologia" 
+            className={`flex items-center gap-3 px-3.5 py-3 rounded-lg font-code text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
+              location.pathname === '/metodologia'
+                ? 'bg-[#1e293b] text-[#00F0FF] border border-[#00F0FF]/30 shadow-[0_0_12px_rgba(0,240,255,0.15)]' 
+                : 'text-slate-400 hover:bg-[#131b31] hover:text-slate-200'
+            }`}
+          >
+            <span className="material-symbols-outlined text-lg">menu_book</span>
+            <span>Metodologia OWASP</span>
+          </Link>
+
+          <div className="pt-6 px-3 pb-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest font-code">
+            Navegação Institucional
+          </div>
+
+          <Link 
+            to="/" 
+            className="flex items-center gap-3 px-3.5 py-3 rounded-lg font-code text-xs font-semibold uppercase tracking-wider text-slate-400 hover:bg-[#131b31] hover:text-[#00F0FF] transition-colors"
+          >
+            <span className="material-symbols-outlined text-lg">home</span>
+            <span>Página Principal (Site)</span>
+          </Link>
         </nav>
-        <div className="p-4 border-t border-slate-200">
-          <Link to="/dashboard" className="w-full flex items-center justify-center gap-2 bg-brand-blue text-white py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity shadow-sm">
-            <span className="material-symbols-outlined text-sm">add_circle</span>
-            Nova Análise
+
+        {/* Sidebar Footer CTA */}
+        <div className="p-4 border-t border-slate-800/80 bg-[#0c1324]/50">
+          <Link 
+            to="/dashboard" 
+            className="w-full flex items-center justify-center gap-2 bg-[#00F0FF] text-[#0c1324] py-2.5 px-4 rounded-lg font-bold font-code text-xs uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all shadow-[0_0_15px_rgba(0,240,255,0.25)]"
+          >
+            <span className="material-symbols-outlined text-sm font-bold">bolt</span>
+            Novo Teste Red Team
           </Link>
+          <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500 font-code px-1">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#00D37F] animate-pulse"></span>
+              Padrão OWASP LLM
+            </span>
+            <span>v2.0</span>
+          </div>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 ml-64 flex flex-col min-h-screen">
+      <main className="flex-1 ml-64 flex flex-col min-h-screen bg-[#0c1324]">
         {/* TopAppBar */}
-        <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm h-16 flex justify-between items-center px-6 w-full">
-          <div className="flex items-center gap-8 h-full">
-            {title && <h1 className="text-xl font-bold tracking-tight text-slate-900">{title}</h1>}
-            <nav className="hidden md:flex items-center gap-6 h-full">
-              <Link to="/dashboard" className="text-blue-600 border-b-2 border-blue-600 h-full flex items-center font-sans text-sm font-medium tracking-tight">Painel Principal</Link>
-              <a className="text-slate-500 hover:text-slate-900 font-sans text-sm font-medium tracking-tight" href="#">Biblioteca de Testes</a>
-              <a className="text-slate-500 hover:text-slate-900 font-sans text-sm font-medium tracking-tight" href="#">Logs de Execução</a>
-              <a className="text-slate-500 hover:text-slate-900 font-sans text-sm font-medium tracking-tight" href="#">Documentação</a>
+        <header className="sticky top-0 z-30 bg-[#0c1324]/90 backdrop-blur-md border-b border-slate-800/80 h-16 flex justify-between items-center px-8 w-full shadow-lg">
+          <div className="flex items-center gap-6">
+            {title && (
+              <h1 className="text-lg font-bold font-code tracking-tight text-white flex items-center gap-2">
+                <span className="text-[#00F0FF]">/</span> {title}
+              </h1>
+            )}
+            <nav className="hidden lg:flex items-center gap-6 h-full font-code text-xs">
+              <Link 
+                to="/dashboard" 
+                className={`transition-colors ${location.pathname === '/dashboard' ? 'text-[#00F0FF] font-bold' : 'text-slate-400 hover:text-slate-200'}`}
+              >
+                Laboratório
+              </Link>
+              <Link 
+                to="/dashboard/resultados" 
+                className={`transition-colors ${location.pathname === '/dashboard/resultados' ? 'text-[#00F0FF] font-bold' : 'text-slate-400 hover:text-slate-200'}`}
+              >
+                Laudo Técnico
+              </Link>
+              <Link 
+                to="/metodologia" 
+                className={`transition-colors ${location.pathname === '/metodologia' ? 'text-[#00F0FF] font-bold' : 'text-slate-400 hover:text-slate-200'}`}
+              >
+                Normas & Guardrails
+              </Link>
             </nav>
           </div>
+
           <div className="flex items-center gap-4">
-            <button className="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-full">
-              <span className="material-symbols-outlined" data-icon="notifications">notifications</span>
-            </button>
-            <button className="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-full">
-              <span className="material-symbols-outlined" data-icon="help_outline">help_outline</span>
-            </button>
-            <div className="w-8 h-8 rounded-full overflow-hidden border border-slate-200 cursor-pointer" onClick={() => {
-              localStorage.removeItem('token');
-              window.location.href = '/login';
-            }}>
-              <img 
-                alt="QE Engineer Profile" 
-                title="Sair"
-                className="w-full h-full object-cover"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL_btyba-yavwMeFjREKfNda0c7SvYO-j8QIvgII5pcP_MXndQKfuoIwd0hR0Ut4GgEGddID3v2LCjRbMJw4NeC9Z7WhJ4uvzRslWEH6M1x_tq6djXIsWdOpmcpLaEmAr11wxZY_4fmHvZ0R1Gu01MClqV7NuFJw25OvkKk9TEiQNqZhm7qXrquz7lWLxsHMiXlgLObvNEBCxZdi8qkD1Snf97qJ9w9r1ptbrJ5kZLyYyhCnjotQULjldBH-SCRZBMlOH9EOAsAvbX"
-              />
+            {/* Engine Status Badge */}
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#1e293b] border border-[#00F0FF]/30 text-xs font-code">
+              <span className="w-2 h-2 rounded-full bg-[#00F0FF] animate-ping"></span>
+              <span className="text-slate-300">Motor de Avaliação:</span>
+              <span className="text-[#00F0FF] font-bold">LLM-as-a-Judge</span>
             </div>
+
+            <button 
+              onClick={() => navigate('/')} 
+              className="p-2 text-slate-400 hover:text-[#00F0FF] hover:bg-[#1e293b] transition-colors rounded-lg"
+              title="Ir para o Site"
+            >
+              <span className="material-symbols-outlined text-xl">open_in_new</span>
+            </button>
           </div>
         </header>
 
         {/* Canvas */}
-        <div className="flex-1 p-8">
+        <div className="flex-1 p-8 bg-[#0c1324]">
           {children}
         </div>
       </main>

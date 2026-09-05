@@ -58,7 +58,18 @@ export default {
           "slate-gray": "#F6F9FC",
           "slate-border": "#E6EBF1",
           "slate-dark": "#0A2540",
-          "brand-blue": "#0061FF"
+          "brand-blue": "#0061FF",
+          "cyber-cyan": "#00F0FF",
+          "cyber-cyan-hover": "#33F3FF",
+          "cyber-cyan-dark": "#009aa8",
+          "cyber-navy": "#0c1324",
+          "cyber-navy-dark": "#070d1f",
+          "cyber-navy-light": "#131b31",
+          "slate-glass": "#1e293b",
+          "slate-surface": "#191f31",
+          "status-safe": "#00D37F",
+          "status-danger": "#FF3366",
+          "status-warning": "#F59E0B"
       },
       borderRadius: {
           "DEFAULT": "0.25rem",
