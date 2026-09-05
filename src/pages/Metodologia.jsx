@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const AulaQA = () => {
+const Metodologia = () => {
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState('intro');
 
@@ -261,4 +261,4 @@ const AulaQA = () => {
   );
 };
 
-export default AulaQA;
+export default Metodologia;

@@ -3,14 +3,14 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Resultados from './pages/Resultados';
-import AulaQA from './pages/AulaQA';
+import Metodologia from './pages/Metodologia';
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/metodologia" element={<AulaQA />} />
+        <Route path="/metodologia" element={<Metodologia />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/dashboard/resultados" element={<Resultados />} />
